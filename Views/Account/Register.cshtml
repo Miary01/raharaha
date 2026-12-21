@@ -1,0 +1,22 @@
+@using raharaha.ViewModels
+@model RegisterViewModel
+@{ ViewData["Title"] = "Sign up"; }
+<h2>manamboatra</h2>
+<form asp-action="Register" method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+    <label asp-for="Pseudo"></label>
+    <input asp-for="Pseudo" autocomplete="anarana"/>
+    <span asp-validation-for="Pseudo"></span>
+    
+    <label asp-for="Password"></label>
+    <input asp-for="Password" autocomplete="mot de passe"/>
+    <span asp-validation-for="Password"></span>
+    
+    <label asp-for="ConfirmPass"></label>
+    <input asp-for="ConfirmPass" autocomplete="mot de passe"/>
+    <span asp-validation-for="ConfirmPass"></span>
+    
+    <button type="submit">mamorona</button>
+
+</form>
+@section Scripts {<partian name="_ValidationScripts"/>}

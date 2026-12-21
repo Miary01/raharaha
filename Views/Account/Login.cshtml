@@ -1,0 +1,15 @@
+@using raharaha.ViewModels; 
+@model LoginViewModel
+@{ ViewData ["Title"] = "Login";}
+<form asp-action="Login" asp-route-returnrl="@ViewBag.ReturnUrl" method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+    <label asp-for="Anarana"></label>
+    <input asp-for="Anarana" autocomplete="anarana"/>
+    <span asp-validation-for="Anarana"></span>
+
+    <label asp-for="Password"></label>
+    <input asp-for="Password" autocomplete="mot de passe"/>
+    <span asp-validation-for="Password"></span>
+    <button type="submit">Log In</button>
+ </form>
+ @section Scripts {<partial name="_ValidationScripts"/>}
