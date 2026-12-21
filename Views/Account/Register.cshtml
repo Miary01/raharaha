@@ -1,22 +1,74 @@
+```cshtml
 @using raharaha.ViewModels
 @model RegisterViewModel
-@{ ViewData["Title"] = "Sign up"; }
-<h2>manamboatra</h2>
-<form asp-action="Register" method="post">
-    <div asp-validation-summary="ModelOnly"></div>
-    <label asp-for="Pseudo"></label>
-    <input asp-for="Pseudo" autocomplete="anarana"/>
-    <span asp-validation-for="Pseudo"></span>
-    
-    <label asp-for="Password"></label>
-    <input asp-for="Password" autocomplete="mot de passe"/>
-    <span asp-validation-for="Password"></span>
-    
-    <label asp-for="ConfirmPass"></label>
-    <input asp-for="ConfirmPass" autocomplete="mot de passe"/>
-    <span asp-validation-for="ConfirmPass"></span>
-    
-    <button type="submit">mamorona</button>
+@{  ViewData["Title"] = "Sign up"; }
+<style>
+    .login-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 85vh;
+        text-align: center;
+    }
 
-</form>
-@section Scripts {<partian name="_ValidationScripts"/>}
+    .login-form {
+        width: 350px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .login-form label {
+        display: block;
+        margin-top: 10px;
+    }
+
+    .login-form input {
+        margin: 5px auto;
+    }
+
+    .login-form button {
+        margin: 15px auto;
+    }
+
+    .register-link {
+        display: block;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="login-container">
+
+    <h2>manamboatra</h2>
+
+    <form class="login-form" asp-action="Register" method="post">
+
+        <div asp-validation-summary="ModelOnly"></div>
+
+        <label asp-for="Pseudo"></label>
+        <input asp-for="Pseudo" autocomplete="username" />
+        <span asp-validation-for="Pseudo"></span>
+
+        <label asp-for="Password"></label>
+        <input asp-for="Password" autocomplete="new-password" />
+        <span asp-validation-for="Password"></span>
+
+        <label asp-for="ConfirmPass"></label>
+        <input asp-for="ConfirmPass" autocomplete="new-password" />
+        <span asp-validation-for="ConfirmPass"></span>
+
+        <button type="submit">mamorona</button>
+
+        <a class="register-link"
+           asp-controller="Account"
+           asp-action="Login">
+            Log In
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
+```

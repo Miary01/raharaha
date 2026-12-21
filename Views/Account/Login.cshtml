@@ -1,15 +1,74 @@
-@using raharaha.ViewModels; 
+```cshtml
+@using raharaha.ViewModels
 @model LoginViewModel
-@{ ViewData ["Title"] = "Login";}
-<form asp-action="Login" asp-route-returnrl="@ViewBag.ReturnUrl" method="post">
-    <div asp-validation-summary="ModelOnly"></div>
-    <label asp-for="Anarana"></label>
-    <input asp-for="Anarana" autocomplete="anarana"/>
-    <span asp-validation-for="Anarana"></span>
+@{ ViewData["Title"] = "Login"; }
+<style>
+    .login-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 85vh;
+        text-align: center;
+    }
 
-    <label asp-for="Password"></label>
-    <input asp-for="Password" autocomplete="mot de passe"/>
-    <span asp-validation-for="Password"></span>
-    <button type="submit">Log In</button>
- </form>
- @section Scripts {<partial name="_ValidationScripts"/>}
+    .login-form {
+        width: 350px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .login-form label {
+        display: block;
+        margin-top: 10px;
+    }
+
+    .login-form input {
+        margin: 5px auto;
+    }
+
+    .login-form button {
+        margin: 15px auto;
+    }
+
+    .register-link {
+        margin-top: 10px;
+    }
+</style>
+
+<div class="login-container">
+
+    <h2>Login</h2>
+
+    <form class="login-form"
+          asp-action="Login"
+          asp-route-returnUrl="@ViewBag.ReturnUrl"
+          method="post">
+
+        <div asp-validation-summary="ModelOnly"></div>
+
+        <label asp-for="Anarana"></label>
+        <input asp-for="Anarana" autocomplete="username" />
+        <span asp-validation-for="Anarana"></span>
+
+        <label asp-for="Password"></label>
+        <input asp-for="Password" autocomplete="current-password" />
+        <span asp-validation-for="Password"></span>
+
+        <button type="submit">Log In</button>
+
+        <a class="register-link"
+           asp-controller="Account"
+           asp-action="Register">
+            Create an account
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+```

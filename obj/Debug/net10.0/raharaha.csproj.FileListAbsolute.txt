@@ -243,3 +243,4 @@ C:\raharaha\bin\Debug\net10.0\BuildHost-netcore\zh-Hans\System.CommandLine.resou
 C:\raharaha\bin\Debug\net10.0\BuildHost-netcore\zh-Hant\System.CommandLine.resources.dll
 C:\raharaha\bin\Debug\net10.0\Pomelo.EntityFrameworkCore.MySql.dll
 C:\raharaha\bin\Debug\net10.0\MySqlConnector.dll
+C:\raharaha\obj\Debug\net10.0\raharaha.sourcelink.json
